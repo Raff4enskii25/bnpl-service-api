@@ -31,6 +31,8 @@ namespace Bnpl.Api.Exceptions
             var statusCode = exception switch
             {
                 BadHttpRequestException => StatusCodes.Status400BadRequest,
+                ResourceNotFoundException => StatusCodes.Status404NotFound,
+                DuplicateNameException => StatusCodes.Status409Conflict,
                 _ => StatusCodes.Status500InternalServerError
             };
 
