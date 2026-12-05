@@ -49,13 +49,20 @@ namespace Bnpl.Api.Exceptions
 
             httpContext.Response.StatusCode = statusCode;
 
+            string detail;
+
+            if (exception is DuplicateNameException or ResourceNotFoundException)
+                detail = exception.Message;
+            else if (statusCode == StatusCodes.Status500InternalServerError)
+                detail = "Internal server error.";
+            else
+                detail = "Incorrect request.";
+
             var problemDetails = new ProblemDetails
             {
                 Status = statusCode,
                 Title = "Error processing request.",
-                Detail = statusCode == StatusCodes.Status500InternalServerError
-                    ? "Internal server error."
-                    : "Incorrect request."
+                Detail = detail
             };
 
             return await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
