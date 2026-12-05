@@ -22,6 +22,7 @@ namespace Bnpl.Api
 
                 builder.Services.AddSingleton<TimeProvider, MoscowTimeProvider>();
                 builder.Services.AddScoped<Services.CustomerService>();
+                builder.Services.AddScoped<Services.PurchaseService>();
 
                 builder.Services.AddSerilog((services, configuration) => configuration
                     .ReadFrom.Configuration(builder.Configuration)
