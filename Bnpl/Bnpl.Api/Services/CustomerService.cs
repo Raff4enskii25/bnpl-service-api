@@ -11,11 +11,13 @@ namespace Bnpl.Api.Services
     {
         private readonly AppDbContext _dbContext;
         private readonly TimeProvider _timeProvider;
+        private readonly ILogger<CustomerService> _logger;
 
-        public CustomerService(AppDbContext dbContext, TimeProvider timeProvider)
+        public CustomerService(AppDbContext dbContext, TimeProvider timeProvider, ILogger<CustomerService> logger)
         {
             _dbContext = dbContext;
             _timeProvider = timeProvider;
+            _logger = logger;
         }
 
         public async Task<CustomerResponse> CreateCustomerAsync(CreateCustomerRequest request, CancellationToken cancellationToken)
@@ -32,6 +34,8 @@ namespace Bnpl.Api.Services
 
             _dbContext.Customers.Add(newCustomer);
             await _dbContext.SaveChangesAsync(cancellationToken);
+
+            _logger.LogInformation($"A new customer with id = {newCustomer.Id} was created.");
 
             return MapToResponse(newCustomer);
         }
